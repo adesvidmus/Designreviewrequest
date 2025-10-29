@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Clock, Calendar, CheckCircle2, AlertCircle, Download, Edit, Send, ChevronDown, ChevronUp } from 'lucide-react';
+import { PageTitle } from './ui/PageTitle';
 
 interface DailyEntry {
   date: string;
@@ -84,7 +85,7 @@ const timesheetsData: TimesheetData[] = [
 
 function StatCard({ icon, title, value, subtitle, iconColor }: { icon: React.ReactNode; title: string; value: string; subtitle: string; iconColor: string }) {
   return (
-    <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px]">
+    <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] transition-transform duration-200 hover:scale-105">
       <div className="flex flex-col gap-[7.3px]">
         <div className="flex items-center gap-[8px]">
           <div className={`w-[16px] h-[16px] ${iconColor}`}>
@@ -110,7 +111,7 @@ function TimesheetCard({ timesheet, isExpanded, onToggle }: { timesheet: Timeshe
   const config = statusConfig[timesheet.status];
 
   return (
-    <div className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] w-full">
+    <div className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] w-full transition-transform duration-200 hover:scale-105">
       <div className="flex flex-col gap-[8px]">
         {/* Header Row */}
         <div className="flex items-center gap-[16px] w-full">
@@ -152,7 +153,7 @@ function TimesheetCard({ timesheet, isExpanded, onToggle }: { timesheet: Timeshe
             </button>
           )}
 
-          <button 
+          <button
             onClick={onToggle}
             className="w-[24px] h-[24px] rounded-[7px] flex items-center justify-center hover:bg-[#fcf8f2] transition-colors"
           >
@@ -170,7 +171,7 @@ function TimesheetCard({ timesheet, isExpanded, onToggle }: { timesheet: Timeshe
             <div className="bg-[#ebe4d7] h-px w-full" />
             <div className="flex flex-col gap-[8px] p-[8px]">
               <p className="text-[#23201c] text-[14px] leading-[20px]">Daily Breakdown</p>
-              
+
               {/* Table Header */}
               <div className="grid grid-cols-6 gap-[8px] pb-[8px] border-b border-[#ebe4d7]">
                 <p className="text-[#8c7d69] text-[12px] leading-[16px]">Date</p>
@@ -229,13 +230,8 @@ export function TimesheetsPage() {
 
   return (
     <div className="px-[48px] py-[48px] max-w-[2880px] mx-auto">
+      <PageTitle>Timesheets</PageTitle>
       <div className="flex flex-col gap-[32px]">
-        {/* Header */}
-        <div className="flex flex-col gap-[8px]">
-          <h1 className="text-[#23201c]">Timesheets</h1>
-          <p className="text-[#8c7d69] text-[14px] leading-[20px]">Track and submit your working hours</p>
-        </div>
-
         {/* Stat Cards */}
         <div className="flex flex-wrap gap-[16px] items-start justify-center">
           <StatCard

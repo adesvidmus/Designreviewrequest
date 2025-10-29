@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Download, FileDown, Mail, ChevronDown, ChevronUp } from 'lucide-react';
 import svgPaths from "../imports/svg-yvykbrh2xg";
+import { PageTitle } from './ui/PageTitle';
 
 interface PayslipData {
   id: number;
@@ -70,7 +71,7 @@ const payslipsData: PayslipData[] = [
 
 function StatCard({ icon, title, value, subtitle, iconColor }: { icon: React.ReactNode; title: string; value: string; subtitle: string; iconColor: string }) {
   return (
-    <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px]">
+    <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] transition-transform duration-200 hover:scale-105">
       <div className="flex flex-col gap-[7.3px]">
         <div className="flex items-center gap-[8px]">
           <div className={`w-[16px] h-[16px] ${iconColor}`}>
@@ -87,7 +88,7 @@ function StatCard({ icon, title, value, subtitle, iconColor }: { icon: React.Rea
 
 function PayslipCard({ payslip, isExpanded, onToggle }: { payslip: PayslipData; isExpanded: boolean; onToggle: () => void }) {
   return (
-    <div className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] w-full">
+    <div className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] w-full transition-transform duration-200 hover:scale-105">
       <div className="flex flex-col gap-[8px]">
         {/* Header Row */}
         <div className="flex items-center gap-[16px] w-full">
@@ -132,7 +133,7 @@ function PayslipCard({ payslip, isExpanded, onToggle }: { payslip: PayslipData; 
             <Mail className="w-[14px] h-[14px] text-[#4b4137]" strokeWidth={1.5} />
           </button>
 
-          <button 
+          <button
             onClick={onToggle}
             className="w-[24px] h-[24px] rounded-[7px] flex items-center justify-center hover:bg-[#fcf8f2] transition-colors"
           >
@@ -152,7 +153,7 @@ function PayslipCard({ payslip, isExpanded, onToggle }: { payslip: PayslipData; 
               {/* Earnings Breakdown */}
               <div className="flex flex-col gap-[8px]">
                 <p className="text-[#23201c] text-[14px] leading-[20px]">Earnings Breakdown</p>
-                
+
                 <div className="flex items-center justify-between">
                   <p className="text-[#8c7d69] text-[14px] leading-[20px]">
                     Regular hours ({payslip.breakdown.regularHours.hours}h @ £{payslip.breakdown.regularHours.rate}.00/h)
@@ -181,7 +182,7 @@ function PayslipCard({ payslip, isExpanded, onToggle }: { payslip: PayslipData; 
               {/* Deductions */}
               <div className="flex flex-col gap-[8px]">
                 <p className="text-[#23201c] text-[14px] leading-[20px]">Deductions</p>
-                
+
                 <div className="flex items-center justify-between">
                   <p className="text-[#8c7d69] text-[14px] leading-[20px]">Income Tax</p>
                   <p className="text-[#23201c] text-[14px] leading-[20px]">{payslip.breakdown.incomeTax}</p>
@@ -209,7 +210,7 @@ function PayslipCard({ payslip, isExpanded, onToggle }: { payslip: PayslipData; 
               {/* Year to Date */}
               <div className="flex flex-col gap-[8px]">
                 <p className="text-[#8c7d69] text-[12px] leading-[16px]">YEAR TO DATE TOTALS</p>
-                
+
                 <div className="flex items-center justify-between">
                   <p className="text-[#8c7d69] text-[14px] leading-[20px]">Gross Pay</p>
                   <p className="text-[#23201c] text-[14px] leading-[20px]">£28,450.00</p>
@@ -238,13 +239,8 @@ export function PayslipsPage() {
 
   return (
     <div className="px-[48px] py-[48px] max-w-[2880px] mx-auto">
+      <PageTitle>Payslips</PageTitle>
       <div className="flex flex-col gap-[32px]">
-        {/* Header */}
-        <div className="flex flex-col gap-[8px]">
-          <h1 className="text-[#23201c]">Payslips</h1>
-          <p className="text-[#8c7d69] text-[14px] leading-[20px]">View and download your payment records</p>
-        </div>
-
         {/* Stat Cards */}
         <div className="flex flex-wrap gap-[16px] items-start justify-center">
           <StatCard

@@ -13,7 +13,7 @@ export default function App() {
     <Router>
       <div className="flex min-h-screen" style={{ backgroundImage: "linear-gradient(90deg, rgb(255, 253, 250) 0%, rgb(255, 253, 250) 100%)" }}>
         <Sidebar />
-        <div className="flex-1 overflow-auto">
+        <main className="flex-1 overflow-auto p-8">
           <Routes>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
@@ -24,7 +24,7 @@ export default function App() {
             <Route path="/reports" element={<AnalyticsDashboard />} />
             <Route path="/payslips" element={<PayslipsPage />} />
           </Routes>
-        </div>
+        </main>
       </div>
     </Router>
   );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Calendar, Clock, TrendingUp, Star, CalendarIcon, MapPin, DollarSign, ChevronLeft, ChevronRight, AlertCircle, FileText } from 'lucide-react';
 import imgPhoto from "figma:asset/24c206c1d3e36d59743f4a88a82c19d57869f04a.png";
+import { PageTitle } from './ui/PageTitle';
 
 const daysOfWeek = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
@@ -77,24 +78,25 @@ export function DashboardPage() {
   const [currentDate] = useState(new Date());
 
   const formatDate = () => {
-    return currentDate.toLocaleDateString('en-US', { 
-      weekday: 'long', 
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
+    return currentDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
     });
   };
 
   const formatTime = () => {
-    return currentDate.toLocaleTimeString('en-US', { 
-      hour: 'numeric', 
+    return currentDate.toLocaleTimeString('en-US', {
+      hour: 'numeric',
       minute: '2-digit',
-      hour12: true 
+      hour12: true
     });
   };
 
   return (
     <div className="px-[48px] py-[32px] max-w-[2880px] mx-auto">
+      <PageTitle>Dashboard</PageTitle>
       <div className="flex flex-col gap-[24px]">
         {/* Welcome Header */}
         <div className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] relative">
@@ -133,7 +135,7 @@ export function DashboardPage() {
 
         {/* Stat Cards */}
         <div className="flex flex-wrap gap-[16px] items-start justify-center">
-          <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px]">
+          <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] transition-transform duration-200 hover:scale-105">
             <div className="flex flex-col gap-[16px]">
               <div className="flex items-center gap-[8px]">
                 <div className="bg-[#ffe6d2] rounded-full w-[24px] h-[24px] flex items-center justify-center">
@@ -146,7 +148,7 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px]">
+          <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] transition-transform duration-200 hover:scale-105">
             <div className="flex flex-col gap-[16px]">
               <div className="flex items-center gap-[8px]">
                 <div className="bg-[#e4f0e6] rounded-full w-[24px] h-[24px] flex items-center justify-center">
@@ -162,7 +164,7 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px]">
+          <div className="flex-1 min-w-[192px] bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[25.333px] transition-transform duration-200 hover:scale-105">
             <div className="flex flex-col gap-[16px]">
               <div className="flex items-center gap-[8px]">
                 <div className="bg-[#fff5cd] rounded-full w-[24px] h-[24px] flex items-center justify-center">
@@ -194,7 +196,7 @@ export function DashboardPage() {
 
               <div className="flex flex-col gap-[12px]">
                 {upcomingShifts.map((shift) => (
-                  <div key={shift.id} className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[17.333px]">
+                  <div key={shift.id} className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] p-[17.333px] transition-transform duration-200 hover:scale-105">
                     <div className="flex gap-[16px]">
                       <div className="bg-[#af4600] rounded-[7px] w-[4px] self-stretch" />
                       <div className="flex-1 flex flex-col gap-[11.335px]">
@@ -311,7 +313,7 @@ export function DashboardPage() {
                       const isOtherMonth = (weekIdx === 0 && date > 20) || (weekIdx === 5 && date < 10);
                       const isToday = date === todayDate && !isOtherMonth;
                       const isBooked = bookedDates.includes(date) && !isOtherMonth;
-                      
+
                       return (
                         <div
                           key={dateIdx}

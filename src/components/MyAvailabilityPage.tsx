@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, RefreshCw, X, Plus, AlertCircle } from 'lucide-react';
+import { PageTitle } from './ui/PageTitle';
 
 type DayStatus = 'available' | 'unavailable' | 'booked' | 'blackout' | 'other-month';
 
@@ -23,7 +24,7 @@ export function MyAvailabilityPage() {
   const [selectedPattern, setSelectedPattern] = useState('Weekdays Only');
   const [startTime, setStartTime] = useState('09:00 AM');
   const [endTime, setEndTime] = useState('05:00 PM');
-  
+
   const [weeklySchedule, setWeeklySchedule] = useState({
     Monday: true,
     Tuesday: true,
@@ -100,17 +101,17 @@ export function MyAvailabilityPage() {
   };
 
   const getDayClasses = (day: CalendarDay) => {
-    const baseClasses = "h-[64px] rounded-[7px] p-[9.333px] flex flex-col gap-[4px] cursor-pointer transition-colors";
-    
+    const baseClasses = "h-[64px] rounded-[7px] p-[9.333px] flex flex-col gap-[4px] cursor-pointer transition-transform duration-200 hover:scale-105";
+
     switch (day.status) {
       case 'available':
-        return `${baseClasses} bg-[#ffe6d2] border border-[#ffd2b4] hover:bg-[#ffd2b4]`;
+        return `${baseClasses} bg-[#ffe6d2] border border-[#ffd2b4]`;
       case 'booked':
         return `${baseClasses} bg-[#ffe6e1] border border-[#ebe4d7]`;
       case 'blackout':
         return `${baseClasses} bg-[#fff5f2] border border-[#ffd2c8]`;
       case 'unavailable':
-        return `${baseClasses} bg-[#fffdfa] border border-[#ffd2b4] hover:bg-[#fcf8f2]`;
+        return `${baseClasses} bg-[#fffdfa] border border-[#ffd2b4]`;
       case 'other-month':
         return `${baseClasses} bg-[#fff5f2] border border-[#ebe4d7]`;
       default:
@@ -135,13 +136,8 @@ export function MyAvailabilityPage() {
 
   return (
     <div className="px-[48px] py-[48px] max-w-[2880px] mx-auto">
+      <PageTitle>My Availability</PageTitle>
       <div className="flex flex-col gap-[24px]">
-        {/* Header */}
-        <div className="flex flex-col gap-[8px]">
-          <h1 className="text-[#23201c]">My Availability</h1>
-          <p className="text-[#8c7d69] text-[14px] leading-[20px]">Manage your schedule and availability preferences</p>
-        </div>
-
         {/* Calendar */}
         <div className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] shadow-[0px_1px_2px_0px_rgba(44,42,40,0.04)] relative">
           {/* Calendar Header */}

@@ -5,6 +5,7 @@ import { HoursDistributionChart } from './HoursDistributionChart';
 import { PerformanceTable } from './PerformanceTable';
 import { GoalsSection } from './GoalsSection';
 import { ChevronLeft, ChevronRight, ChevronDown, Download } from 'lucide-react';
+import { PageTitle } from './ui/PageTitle';
 
 export function AnalyticsDashboard() {
   const [selectedPeriod, setSelectedPeriod] = useState('Last 30 days');
@@ -15,16 +16,16 @@ export function AnalyticsDashboard() {
 
   return (
     <div className="px-[48px] py-[48px] max-w-[2880px] mx-auto">
+      <PageTitle>Reports & Analytics</PageTitle>
       <div className="flex flex-col gap-[32px]">
         {/* Header Section */}
         <div className="flex flex-col gap-[24px]">
           {/* Title and Export Button */}
           <div className="flex items-center justify-between w-full gap-[7.99px]">
             <div className="flex-1">
-              <h1 className="text-[#23201c] mb-[3.73px]">Reports & Analytics</h1>
               <p className="text-[#8c7d69] text-[14px] leading-[20px]">Track your performance, earnings, and work patterns</p>
             </div>
-            
+
             <button className="bg-[#fffdfa] border border-[#ebe4d7] rounded-[7px] px-[13.5px] py-[1.5px] h-[31.99px] flex items-center gap-[8px] hover:bg-[#fcf8f2] transition-colors">
               <span className="text-[#4b4137] text-[14px] leading-[20px]">Export Report</span>
               <Download className="w-[13.99px] h-[13.99px] text-[#4b4137]" strokeWidth={1.5} />
