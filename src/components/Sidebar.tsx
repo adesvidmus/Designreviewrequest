@@ -1,21 +1,20 @@
-import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import svgPaths from "../imports/svg-aj1juh522s";
 import imgY2Rsnhq3Mex4Auk54AyePng from "figma:asset/dda30f6218855b4ba60f53bbdbebcd3b5c5c1265.png";
 import imgKwut7Rhuyivweg8TmyzlJpg from "figma:asset/eab9e25e25476429eb4c9b1a08d144a1d6fbd0c9.png";
 import { LayoutDashboard, Calendar, Clock, FileText, BarChart3, Receipt, MoreVertical, Briefcase } from 'lucide-react';
+import { useAppStore } from '../store';
 
 interface NavItemProps {
   icon: React.ReactNode;
   label: string;
   isActive?: boolean;
-  onClick?: () => void;
 }
 
-function NavItem({ icon, label, isActive = false, onClick }: NavItemProps) {
+function NavItem({ icon, label, isActive = false }: NavItemProps) {
   return (
-    <div 
+    <div
       className={`relative rounded-[7px] shrink-0 w-full cursor-pointer ${isActive ? 'bg-[#fff3eb]' : ''}`}
-      onClick={onClick}
     >
       <div className="flex flex-row items-center size-full">
         <div className="box-border content-stretch flex gap-[8px] items-center px-[12px] py-[8px] relative w-full">
@@ -38,7 +37,7 @@ function NavItem({ icon, label, isActive = false, onClick }: NavItemProps) {
 function IconSVG({ isActive = false }: { isActive?: boolean }) {
   const strokeColor = isActive ? 'rgba(140, 55, 0, 1)' : 'rgba(100, 85, 70, 1)';
   const strokeVar = isActive ? '#8C3700' : '#645546';
-  
+
   return (
     <div className="relative shrink-0 size-[16px]">
       <div className="absolute inset-[8.32%_42.08%_90.92%_42.08%]">
@@ -101,12 +100,9 @@ function IconSVG({ isActive = false }: { isActive?: boolean }) {
   );
 }
 
-interface SidebarProps {
-  activeItem: string;
-  onNavigate: (item: string) => void;
-}
-
-export function Sidebar({ activeItem, onNavigate }: SidebarProps) {
+export function Sidebar() {
+  const location = useLocation();
+  const { activePage, setActivePage } = useAppStore();
 
   return (
     <div className="bg-[#fffdfa] relative h-screen w-[240px] flex-shrink-0 border-r border-[#ebe4d7]">
@@ -142,7 +138,7 @@ export function Sidebar({ activeItem, onNavigate }: SidebarProps) {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* User Info */}
                 <div className="content-stretch flex flex-col items-start relative shrink-0 z-[1]">
                   <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[16px] not-italic relative shrink-0 text-[#23201c] text-[0px] text-[12px] text-nowrap whitespace-pre">
@@ -151,7 +147,7 @@ export function Sidebar({ activeItem, onNavigate }: SidebarProps) {
                   </div>
                 </div>
               </div>
-              
+
               {/* Menu Button */}
               <div className="content-stretch flex items-center justify-center relative rounded-[7px] shrink-0 size-[24px]">
                 <div className="content-stretch flex items-center relative shrink-0">
@@ -188,48 +184,55 @@ export function Sidebar({ activeItem, onNavigate }: SidebarProps) {
         <div className="basis-0 grow min-h-px min-w-px relative shrink-0 w-full overflow-auto">
           <div className="box-border content-stretch flex flex-col items-start p-[16px] relative size-full">
             {/* Main Navigation Items */}
-            <NavItem
-              icon={<LayoutDashboard className="w-[16px] h-[16px]" strokeWidth={1.5} />}
-              label="Dashboard"
-              isActive={activeItem === 'Dashboard'}
-              onClick={() => onNavigate('Dashboard')}
-            />
-            <NavItem
-              icon={<Briefcase className="w-[16px] h-[16px]" strokeWidth={1.5} />}
-              label="Available Shifts"
-              isActive={activeItem === 'Available Shifts'}
-              onClick={() => onNavigate('Available Shifts')}
-            />
-            <NavItem
-              icon={<Calendar className="w-[16px] h-[16px]" strokeWidth={1.5} />}
-              label="Bookings"
-              isActive={activeItem === 'Bookings'}
-              onClick={() => onNavigate('Bookings')}
-            />
-            <NavItem
-              icon={<Clock className="w-[16px] h-[16px]" strokeWidth={1.5} />}
-              label="My Availability"
-              isActive={activeItem === 'My Availability'}
-              onClick={() => onNavigate('My Availability')}
-            />
-            <NavItem
-              icon={<FileText className="w-[16px] h-[16px]" strokeWidth={1.5} />}
-              label="Timesheets"
-              isActive={activeItem === 'Timesheets'}
-              onClick={() => onNavigate('Timesheets')}
-            />
-            <NavItem
-              icon={<BarChart3 className="w-[16px] h-[16px]" strokeWidth={1.5} />}
-              label="Reports"
-              isActive={activeItem === 'Reports'}
-              onClick={() => onNavigate('Reports')}
-            />
-            <NavItem
-              icon={<Receipt className="w-[16px] h-[16px]" strokeWidth={1.5} />}
-              label="Payslips"
-              isActive={activeItem === 'Payslips'}
-              onClick={() => onNavigate('Payslips')}
-            />
+            <Link to="/dashboard" className="w-full" onClick={() => setActivePage('Dashboard')}>
+              <NavItem
+                icon={<LayoutDashboard className="w-[16px] h-[16px]" strokeWidth={1.5} />}
+                label="Dashboard"
+                isActive={location.pathname === '/dashboard' || location.pathname === '/'}
+              />
+            </Link>
+            <Link to="/available-shifts" className="w-full" onClick={() => setActivePage('Available Shifts')}>
+              <NavItem
+                icon={<Briefcase className="w-[16px] h-[16px]" strokeWidth={1.5} />}
+                label="Available Shifts"
+                isActive={location.pathname === '/available-shifts'}
+              />
+            </Link>
+            <Link to="/bookings" className="w-full" onClick={() => setActivePage('Bookings')}>
+              <NavItem
+                icon={<Calendar className="w-[16px] h-[16px]" strokeWidth={1.5} />}
+                label="Bookings"
+                isActive={location.pathname === '/bookings'}
+              />
+            </Link>
+            <Link to="/my-availability" className="w-full" onClick={() => setActivePage('My Availability')}>
+              <NavItem
+                icon={<Clock className="w-[16px] h-[16px]" strokeWidth={1.5} />}
+                label="My Availability"
+                isActive={location.pathname === '/my-availability'}
+              />
+            </Link>
+            <Link to="/timesheets" className="w-full" onClick={() => setActivePage('Timesheets')}>
+              <NavItem
+                icon={<FileText className="w-[16px] h-[16px]" strokeWidth={1.5} />}
+                label="Timesheets"
+                isActive={location.pathname === '/timesheets'}
+              />
+            </Link>
+            <Link to="/reports" className="w-full" onClick={() => setActivePage('Reports')}>
+              <NavItem
+                icon={<BarChart3 className="w-[16px] h-[16px]" strokeWidth={1.5} />}
+                label="Reports"
+                isActive={location.pathname === '/reports'}
+              />
+            </Link>
+            <Link to="/payslips" className="w-full" onClick={() => setActivePage('Payslips')}>
+              <NavItem
+                icon={<Receipt className="w-[16px] h-[16px]" strokeWidth={1.5} />}
+                label="Payslips"
+                isActive={location.pathname === '/payslips'}
+              />
+            </Link>
           </div>
         </div>
       </div>

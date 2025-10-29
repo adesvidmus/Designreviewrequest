@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Sidebar } from './components/Sidebar';
 import { DashboardPage } from './components/DashboardPage';
 import { AnalyticsDashboard } from './components/AnalyticsDashboard';
@@ -9,20 +9,23 @@ import { BookingsPage } from './components/BookingsPage';
 import { AvailableShiftsPage } from './components/AvailableShiftsPage';
 
 export default function App() {
-  const [activePage, setActivePage] = useState('Dashboard');
-
   return (
-    <div className="flex min-h-screen" style={{ backgroundImage: "linear-gradient(90deg, rgb(255, 253, 250) 0%, rgb(255, 253, 250) 100%)" }}>
-      <Sidebar activeItem={activePage} onNavigate={setActivePage} />
-      <div className="flex-1 overflow-auto">
-        {activePage === 'Dashboard' && <DashboardPage />}
-        {activePage === 'Available Shifts' && <AvailableShiftsPage />}
-        {activePage === 'Bookings' && <BookingsPage />}
-        {activePage === 'My Availability' && <MyAvailabilityPage />}
-        {activePage === 'Timesheets' && <TimesheetsPage />}
-        {activePage === 'Reports' && <AnalyticsDashboard />}
-        {activePage === 'Payslips' && <PayslipsPage />}
+    <Router>
+      <div className="flex min-h-screen" style={{ backgroundImage: "linear-gradient(90deg, rgb(255, 253, 250) 0%, rgb(255, 253, 250) 100%)" }}>
+        <Sidebar />
+        <div className="flex-1 overflow-auto">
+          <Routes>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/available-shifts" element={<AvailableShiftsPage />} />
+            <Route path="/bookings" element={<BookingsPage />} />
+            <Route path="/my-availability" element={<MyAvailabilityPage />} />
+            <Route path="/timesheets" element={<TimesheetsPage />} />
+            <Route path="/reports" element={<AnalyticsDashboard />} />
+            <Route path="/payslips" element={<PayslipsPage />} />
+          </Routes>
+        </div>
       </div>
-    </div>
+    </Router>
   );
 }
