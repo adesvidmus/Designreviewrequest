@@ -1,14 +1,16 @@
-import { useState } from 'react';
-import { Sidebar } from './components/Sidebar';
-import { DashboardPage } from './components/DashboardPage';
-import { AnalyticsDashboard } from './components/AnalyticsDashboard';
-import { PayslipsPage } from './components/PayslipsPage';
-import { TimesheetsPage } from './components/TimesheetsPage';
-import { MyAvailabilityPage } from './components/MyAvailabilityPage';
-import { BookingsPage } from './components/BookingsPage';
-import { AvailableShiftsPage } from './components/AvailableShiftsPage';
+'use client';
 
-export default function App() {
+import { useState } from 'react';
+import { Sidebar } from '@/components/Sidebar';
+import { DashboardPage } from '@/components/DashboardPage';
+import { AnalyticsDashboard } from '@/components/AnalyticsDashboard';
+import { PayslipsPage } from '@/components/PayslipsPage';
+import { TimesheetsPage } from '@/components/TimesheetsPage';
+import { MyAvailabilityPage } from '@/components/MyAvailabilityPage';
+import { BookingsPage } from '@/components/BookingsPage';
+import { AvailableShiftsPage } from '@/components/AvailableShiftsPage';
+
+export default function Home() {
   const [activePage, setActivePage] = useState('Dashboard');
 
   return (
